@@ -387,7 +387,7 @@ body{background:#121011;font-family:"Familjen Grotesk",sans-serif;color:#F2F1EF;
   <p class="bsub" id="bsub"></p>
   <div class="brands" id="brands" role="group" aria-label="Brand"></div>
   <label class="pick"><span class="vh">Brand</span><select id="pick"></select><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
-  <div class="tourrow"><button id="tour" type="button"></button><span id="tourmsg"></span></div>
+  <div class="tourrow"><span id="tourmsg"></span></div>
   <p class="fine">Sample data. Icons: Phosphor (MIT license). Photos: Unsplash; WPS photo from the shipped sign-in screen.</p>
  </section>
  <div id="pw"><div class="phone cs-flat" id="phone"><div class="bgfx"></div><div id="app"></div><div class="toast" id="toast" role="status"></div></div></div>
@@ -923,8 +923,8 @@ const HOLD=3600;
 const TOUR={on:false,user:false,vis:false,t:0};
 function runProg(){document.querySelectorAll('.bt .prog i').forEach(retire);
  const i=document.querySelector('.bt[aria-pressed=true] .prog i');i&&i.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:HOLD,easing:'linear',fill:'forwards'})}
-function tourUI(){$('tour').innerHTML=TOUR.on?PAUSE+'Pause tour':PLAY+'Play tour';$('tour').setAttribute('aria-label',TOUR.on?'Pause the brand tour':'Play the brand tour');
- $('tourmsg').textContent=TOUR.on?'Tap anything to stop the tour and try the app.':TOUR.user?'The app is yours to try. Pick any brand.':'Pick a brand, or play the tour.';
+function tourUI(){
+ $('tourmsg').textContent=TOUR.on?'Tap anything to stop the tour and try the app.':TOUR.user?'The app is yours to try. Pick any brand.':'Pick a brand to see it.';
  document.body.classList.toggle('touring',TOUR.on);$('bname').setAttribute('aria-live',TOUR.on?'off':'polite')}
 function tick(){clearTimeout(TOUR.t);runProg();TOUR.t=setTimeout(()=>{if(!TOUR.on)return;swapBrand(ORDER[(ORDER.indexOf(ST.brand)+1)%ORDER.length]);tick()},HOLD)}
 function tourStart(){if(TOUR.on)return;TOUR.on=true;
@@ -934,7 +934,7 @@ function tourPause(){TOUR.on=false;clearTimeout(TOUR.t);document.querySelectorAl
 const canTour=()=>!TOUR.user&&TOUR.vis&&!reduce()&&document.visibilityState==='visible';
 function userAct(e){if(e.target&&e.target.closest&&e.target.closest('#tour'))return;if(!TOUR.user){TOUR.user=true;if(TOUR.on)tourPause();else tourUI()}}
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,userAct,{capture:true,passive:true}));
-$('tour').addEventListener('click',()=>{if(TOUR.on){TOUR.user=true;tourPause()}else{TOUR.user=false;tourStart()}});
+
 $('brands').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)swapBrand(b.dataset.b)});
 $('pick').addEventListener('change',e=>swapBrand(e.target.value));
 new IntersectionObserver(es=>{const e=es[es.length-1];TOUR.vis=e.isIntersecting&&e.intersectionRatio>=.4;
