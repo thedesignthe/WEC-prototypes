@@ -942,7 +942,7 @@ new IntersectionObserver(es=>{const e=es[es.length-1];TOUR.vis=e.isIntersecting&
 document.addEventListener('visibilitychange',()=>{if(canTour())tourStart();else if(TOUR.on&&document.visibilityState!=='visible')tourPause()});
 /* fit the phone to the frame it is embedded in */
 function fit(){const wide=innerWidth>=820,full=812+24;
- const z=wide?Math.min(1,(innerHeight-24)/full):Math.min(1,(innerWidth-24)/(375+24));$('pw').style.zoom=z.toFixed(3)}
+ const ih=document.querySelector('.intro').offsetHeight;const z=wide?Math.min(1,(innerHeight-24)/full):Math.max(.45,Math.min(1,(innerWidth-24)/(375+24),(innerHeight-ih-110)/full));$('pw').style.zoom=z.toFixed(3)}
 addEventListener('resize',fit);fit();
 if(TUNING){
  const P0=[['tShade','Shade darker',0,20,1,''],['tShadow','Shadow',0,100,1,'%'],['bShade','Shade darker',0,20,1,''],['bShadow','Shadow',0,100,1,'%'],['photoH','Space above “Amount due”',120,260,2,' px'],['fadeLead','Fade starts this far above it',0,120,2,' px']];
